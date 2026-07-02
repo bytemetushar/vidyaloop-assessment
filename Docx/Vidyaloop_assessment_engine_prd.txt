@@ -1,0 +1,229 @@
+Vidyaloop
+AI-Powered Psychometric Assessment Engine
+Product Requirements Document (PRD)
+Personality Development Assessment (PDA) & Emotional Balance Assessment (EBA)
+Version 1.0  |  Draft
+Date: 30 June 2026
+Product: vidyaloop-official.vercel.app
+ Table of Contents
+
+
+ 1. Document Overview
+This PRD defines the requirements for Vidyaloop's assessment engine and AI report generation system — the core product surface at /assessment on the Vidyaloop platform. It covers two assessment families that already have a finalized content framework: the Personality Development Assessment (PDA, 5 dimensions) and the Emotional Balance Assessment (EBA, 5 dimensions, itself one of the PDA's component areas plus its own deep-dive). The scope of this document is the assessment-taking experience, the scoring engine, and the AI report generation pipeline — not the broader platform (auth, school admin, billing), which is referenced only where it intersects with this scope.
+This document also specifies three advanced capabilities requested for this phase: adaptive/dynamic questioning, a multi-assessment cross-dimension correlation engine, and an analytics/trend dashboard for schools and parents.
+Field	Value
+Owner	Vidyaloop Product Team
+Status	Draft for review
+Stack	Next.js (frontend + API routes) + Supabase (Postgres, Auth, Edge Functions, Storage)
+Related source documents	Universal AI Report Structure (EBA), Vidyaloop PDA Framework v4.2
+Live reference	vidyaloop-official.vercel.app/assessment/senior
+
+2. Problem Statement & Goals
+2.1 Problem Statement
+School students rarely receive structured, ongoing feedback about non-academic traits — confidence, self-awareness, decision-making, emotional balance, and drive — that shape outcomes as much as grades do. Existing personality tools are either clinical/diagnostic (wrong tone for students), generic (not personalized), or one-off (no tracking over time). Vidyaloop needs an assessment engine that scores students reliably, explains results in a warm, premium, age-appropriate voice, and turns single snapshots into a longitudinal growth picture for the student, parents, and school.
+2.2 Goals
+•	Deliver psychometrically consistent scoring across the PDA's 5 dimensions and the EBA's 5 dimensions using a fixed, auditable scoring model.
+•	Generate a personalized, premium-quality AI report for every completed assessment that strictly follows the locked report structure and tone rules already defined by the product team.
+•	Reduce assessment fatigue and improve signal quality via adaptive questioning, without breaking score comparability.
+•	Surface cross-assessment patterns (e.g. low Confidence + high Self-Awareness) that a single-dimension report cannot show on its own.
+•	Give schools and parents a trend view of a student's development across multiple assessment cycles, not just a single static PDF.
+2.3 Success Metrics
+Metric	Target
+Assessment completion rate	≥ 85% of started sessions finished
+Report generation success rate	≥ 99.5% of completed sessions produce a valid, schema-conformant report
+Average report generation latency	< 12 seconds p95 from submission to rendered report
+Adaptive engine question reduction	15–30% fewer questions shown vs. fixed-form baseline, same score reliability (±1 band)
+Re-assessment / repeat usage	≥ 40% of students take a second cycle within 2 terms
+School dashboard weekly active use	≥ 60% of onboarded school admins/counselors per week
+ 3. Scope
+3.1 In Scope
+•	Assessment-taking UI for PDA and EBA (web, responsive, senior/junior variants)
+•	Question delivery engine, including the adaptive/dynamic questioning logic
+•	Deterministic scoring engine (per-dimension raw score, band, reverse-scoring handling)
+•	AI report generation pipeline (prompt orchestration, structure/tone enforcement, validation, regeneration on failure)
+•	Multi-assessment correlation engine that reads completed assessment results for a student and produces cross-dimension insights
+•	Student-facing report viewer + downloadable report
+•	School/parent analytics dashboard: per-student trend lines, cohort aggregates, dimension heatmaps
+•	Data model for assessments, questions, responses, scores, reports, and correlation insights in Supabase
+3.2 Out of Scope (this phase)
+•	Full account/auth system redesign (assumed to already exist or be handled by platform team)
+•	Billing/subscription management
+•	Native mobile apps (responsive web only)
+•	Clinical/diagnostic certification of the assessment (explicitly non-diagnostic, as stated in the EBA framework)
+•	Authoring tool for non-technical staff to edit dimensions/questions (future phase — see Open Questions)
+4. Users & Personas
+Persona	Needs
+Student (Class 8–12)	Take assessment quickly on phone/laptop, get a report that feels personal and encouraging, not clinical
+Parent	Understand their child's development in plain language, see progress over time
+School Counselor / Admin	Triage students needing support, see cohort patterns, export reports
+Vidyaloop Content/Ops Team	Trust that the AI never deviates from the locked report structure and tone rules
+ 5. Assessment Catalog
+Both assessments share an identical content contract: 5 dimensions, 6 Likert questions per dimension (1–5 scale, some reverse-scored), 3 score bands (Low/Medium/High) per dimension at fixed cut points, and a fixed report skeleton per dimension plus a final aggregate page. The engine should treat this as a generic schema so future assessments (e.g. a third or fourth family) plug in without new code.
+5.1 Personality Development Assessment (PDA)
+#	Dimension	Report Page
+1	Confidence & Expression	Page 1
+2	Self-Awareness	Page 2
+3	Decision-Making Style	Page 3
+4	Emotional Balance	Page 4
+5	Drive & Future Orientation	Page 5
+Final page: Overall Personality Snapshot — overall summary, strongest areas, growth areas, recommended focus areas, final encouragement note.
+5.2 Emotional Balance Assessment (EBA)
+EBA is a deeper, standalone assessment of the same general construct as the PDA's "Emotional Balance" dimension, broken into 5 sub-dimensions of its own:
+#	Dimension	Report Page
+1	Stress Handling	Page 1
+2	Emotional Regulation	Page 2
+3	Resilience & Recovery	Page 3
+4	Emotional Awareness	Page 4
+5	Social & Emotional Comfort	Page 5
+Final page: Overall Emotional Balance Snapshot — overall summary, strongest areas, growth areas, recommended focus, encouragement note.
+5.3 Common Scoring Model
+Element	Specification
+Questions per dimension	6, Likert 1–5 (Strongly Disagree → Strongly Agree)
+Reverse-scored items	Marked per-question; scored as (6 − raw response) before summing
+Raw score range	6–30 per dimension
+Bands	Low: 6–13, Medium: 14–22, High: 23–30
+Overall score	Computed as the pattern across dimension bands, not a single numeric average (see §7.3)
+ 6. Core User Flows
+6.1 Assessment-Taking Flow
+1.	Student selects an assessment (PDA or EBA) from /assessment, optionally filtered by senior/junior track.
+2.	Engine initializes a session: shuffles dimension order (configurable), loads first adaptive question batch.
+3.	Student answers Likert questions; adaptive engine may skip, add, or reorder remaining questions per dimension based on response confidence (see §8.1).
+4.	On completion of all dimensions, engine computes raw scores, applies reverse-scoring, maps to bands.
+5.	Engine calls the AI report generation pipeline with the structured score payload.
+6.	Report is validated against the locked schema; on failure, automatic regeneration (max 2 retries) before falling back to a deterministic template.
+7.	Report is rendered to the student immediately; a copy is persisted and made available to parent/school per access rules.
+8.	Engine triggers the correlation engine if the student has 2+ completed assessments, attaching a cross-dimension insight block.
+6.2 Report Viewing Flow
+•	Student/parent opens report from dashboard or shared link.
+•	Report renders page-by-page per the locked structure (per-dimension pages + final snapshot page).
+•	Downloadable as PDF; shareable link with expiry for school counselors.
+6.3 School/Parent Analytics Flow
+•	Admin logs into school dashboard, selects a class or cohort.
+•	Dashboard shows dimension heatmap across students, trend lines for repeat test-takers, and flagged students (e.g. 2+ Low bands in Emotional Balance).
+•	Admin can drill into an individual student's full report history.
+ 7. Functional Requirements
+7.1 Question & Session Engine
+ID	Requirement	Priority
+FR-1	System shall serve assessments as a configurable JSON schema (dimensions → questions → reverse flag → weight), not hardcoded per assessment.	P0
+FR-2	System shall persist a session per attempt (student_id, assessment_id, started_at, status, answers[]) and support resume on disconnect.	P0
+FR-3	System shall support both PDA and EBA from the same schema/engine, plus future assessment families without code changes.	P0
+FR-4	System shall validate that all 6 questions per active dimension are answered before scoring (or satisfy adaptive stopping criteria, §8.1).	P0
+FR-5	System shall support senior/junior question-tone variants per the existing site routes.	P1
+7.2 Scoring Engine
+ID	Requirement	Priority
+FR-6	System shall compute raw dimension scores applying reverse-scoring transformation before summation.	P0
+FR-7	System shall map raw scores to Low/Medium/High bands per the fixed cut points in §5.3, configurable per assessment in case future assessments use different cuts.	P0
+FR-8	System shall store both raw score and band per dimension, never only the band (raw score needed for trend analytics and adaptive logic).	P0
+FR-9	Scoring logic shall run server-side only (Supabase Edge Function / Next.js API route) — never trust client-submitted scores.	P0
+7.3 AI Report Generation Engine
+This is the highest-risk component: the existing PDA system prompt (v4.2) and the Universal AI Report Structure for EBA already define an extremely strict contract — fixed section order, fixed headers, bullet-only zones, banned phrasing patterns, no added/removed sections. The engine must enforce this as data, not hope the model complies.
+ID	Requirement	Priority
+FR-10	System shall assemble a structured prompt per report from: system prompt (locked), user input template populated with student name/school/scores, and per-dimension score-band logic blocks (Low/Medium/High summary, strengths, challenges, advice, action steps) sourced from the content library, not invented by the model.	P0
+FR-11	System shall call the LLM (Claude, via Anthropic API) once per full report (all 5 dimensions + overall summary) to preserve cross-dimension coherence, rather than once per dimension.	P0
+FR-12	System shall validate the LLM output against a strict schema/regex contract: required section headers present in order, required bullet markers, no extra/missing sections, word-count bounds on summaries (100–150 words), banned repetitive openers (e.g. repeated 'You are...').	P0
+FR-13	On validation failure, system shall retry generation (up to 2x) with a corrective instruction appended, then fall back to a deterministic template assembled directly from the content library logic blocks (no LLM) so a report is always produced.	P0
+FR-14	System shall log every generation attempt (prompt version, model, latency, validation result) for QA and prompt-version auditing.	P0
+FR-15	System shall support prompt versioning so PDA v4.2 and future revisions can run side by side and be A/B compared without breaking old reports.	P1
+FR-16	System shall never output emojis, never relabel the 'strong insight line' explicitly, and never add/remove sections — enforced both in the prompt and in post-generation validation.	P0
+ 7.4 Reports & Delivery
+ID	Requirement	Priority
+FR-17	System shall render the report in-app exactly mirroring the locked page structure (per-dimension pages + final snapshot) and as a downloadable PDF.	P0
+FR-18	System shall store the full report (structured JSON, not just rendered text) so future re-rendering, search, and analytics don't require re-parsing prose.	P0
+FR-19	System shall support share links with configurable expiry for school/parent access without requiring a full account.	P1
+7.5 Data & Privacy
+ID	Requirement	Priority
+FR-20	All student PII and assessment data shall be protected via Supabase Row Level Security: students see only their own data; school admins see only their school's students; parents see only their linked child.	P0
+FR-21	Raw LLM prompts/responses containing student PII shall not be sent to any third-party logging/analytics tool without redaction.	P0
+FR-22	System shall support data export and deletion per applicable data protection requirements for minors' data (school-mediated consent flows assumed handled upstream).	P1
+ 8. Advanced Features (This Phase)
+8.1 Adaptive / Dynamic Questioning
+Goal: reduce the number of questions a student must answer per dimension while preserving the reliability of the band classification.
+•	Start each dimension with 3 of its 6 questions (a fixed 'anchor' subset chosen to maximize discrimination across the Low/Medium/High cut points).
+•	Compute a provisional score and a confidence interval after the anchor questions.
+•	If the provisional score sits comfortably inside one band (e.g. > 2 points from either cut point), the dimension can resolve early; remaining questions are skipped and statistically imputed using item-response patterns, not guessed.
+•	If the provisional score is near a band boundary (within 2 points), serve the remaining 3 questions to resolve ambiguity — this is the main 'adaptive' behavior, not full IRT-based item selection in v1.
+•	All skip/impute decisions are logged with the confidence metric, so the analytics dashboard can flag any score derived from imputation, and a 'full assessment' mode can always be forced (e.g. for first-time users or school-mandated full forms).
+•	v1 uses this rule-based adaptive model; a true IRT/CAT (computerized adaptive testing) item-bank model is a documented future enhancement once enough response data exists to calibrate item parameters (see §11).
+8.2 Multi-Assessment Correlation Engine
+Goal: once a student has 2+ completed assessments (e.g. PDA + EBA, or two PDA cycles), surface patterns no single report shows.
+•	Cross-dimension pattern detection: e.g. Low Confidence & Expression + High Self-Awareness → 'self-aware but holding back' pattern; High Drive + Low Stress Handling → 'ambitious but at risk of burnout' pattern. Patterns are defined as a rule library (band combinations → named pattern + narrative template), not free-form LLM inference, to keep this auditable and consistent.
+•	Longitudinal correlation: compares the same dimension across assessment cycles to detect genuine change vs. noise (using the raw score, not just the band, with a minimum-change threshold before claiming 'improvement').
+•	Cross-assessment overlap: where PDA's 'Emotional Balance' dimension and EBA results both exist, the engine reconciles them into one coherent emotional-balance narrative rather than presenting two reports that could appear to contradict.
+•	Output: a 'Cross-Dimension Insight' block appended to the relevant report and surfaced separately on the analytics dashboard, generated via a constrained LLM call that is given only the matched pattern's template and the student's specific scores — same validation contract as §7.3.
+8.3 School/Parent Analytics & Trend Dashboard
+•	Cohort heatmap: dimension x band, color-coded, filterable by class/section.
+•	Individual trend lines: raw score per dimension across all completed cycles for a student.
+•	Flagging rules: configurable thresholds (e.g. 2+ consecutive Low bands in any Emotional Balance dimension) surface a flagged-student list for counselor follow-up — informational only, explicitly not a clinical alert.
+•	Cohort-level aggregate reporting for school leadership (no individual student data exposed at this rollup level by default).
+•	Export to CSV/PDF for school records.
+ 9. Data Model (Supabase / Postgres)
+High-level entities; full DDL to be defined in implementation tickets. RLS policies enforced on every table containing student data.
+Table	Key Columns	Notes
+assessments	id, code (pda/eba), name, version	Defines an assessment family
+dimensions	id, assessment_id, name, order, low_max, med_max, high_max	Cut points configurable per assessment
+questions	id, dimension_id, text, order, reverse_scored, is_anchor	is_anchor flags the adaptive anchor subset
+sessions	id, student_id, assessment_id, status, started_at, completed_at	One row per attempt
+responses	id, session_id, question_id, value, was_imputed	was_imputed set by adaptive engine
+scores	id, session_id, dimension_id, raw_score, band, confidence	confidence from adaptive engine
+reports	id, session_id, structured_json, prompt_version, model, generated_at, validation_status	structured_json is source of truth, not prose
+correlation_insights	id, student_id, pattern_code, narrative_json, source_session_ids[]	Cross-assessment / longitudinal patterns
+schools / students / guardians	standard relational links + RLS scoping	Assumed to exist; referenced, not redefined here
+ 10. System Architecture
+10.1 Stack
+Layer	Choice	Notes
+Frontend	Next.js (App Router)	Existing /assessment/senior route; reuse for adaptive flow
+API	Next.js Route Handlers + Supabase Edge Functions	Scoring & report generation run server-side, never client-trusted
+Database	Supabase Postgres	RLS for multi-tenant school/student/parent access
+Auth	Supabase Auth	Role-based: student / parent / school_admin
+LLM	Anthropic Claude API	Single full-report call per assessment; versioned prompts
+Storage	Supabase Storage	Generated PDF reports
+Background jobs	Supabase Edge Functions / queue (e.g. pg_cron or external queue)	Retry/regeneration logic, correlation engine batch runs
+10.2 Report Generation Pipeline (Sequence)
+9.	Client completes session → POST /api/assessments/:id/submit
+10.	API route validates responses server-side, computes scores via scoring engine
+11.	API route assembles structured prompt (system prompt + populated template + score-band logic blocks)
+12.	Edge Function calls Anthropic API with the assembled prompt
+13.	Response passed through schema validator
+14.	On pass: persist structured_json report, render to student. On fail: retry (max 2) or fallback to deterministic template
+15.	If 2+ prior sessions exist for student: enqueue correlation engine job
+16.	Correlation engine runs constrained LLM call against matched pattern templates, persists correlation_insights
+ 11. Non-Functional Requirements
+Category	Requirement
+Performance	Report generation p95 < 12s; assessment UI interaction < 200ms
+Reliability	99.5%+ successful report generation (including fallback path); session auto-save every answer
+Privacy & Safety	COPPA/age-appropriate data handling for minors; no diagnostic claims anywhere in copy; RLS on all student data; redaction before any third-party logging
+Auditability	Every report traceable to exact prompt version + model + score inputs used
+Localization	Schema supports a language field per the existing student_name/language fields in the output spec; English v1, extensible
+Accessibility	WCAG 2.1 AA for assessment-taking UI (keyboard nav, screen reader labels on Likert scale)
+Scalability	Must support concurrent school-wide assessment windows (e.g. entire class taking it during one period)
+12. Delivery Phases
+Phase	Scope	Outcome
+Phase 1 — Foundation	Schema-driven question engine, deterministic scoring, fallback-template reports for both PDA & EBA	Both assessments fully functional end-to-end, no AI dependency required for launch safety
+Phase 2 — AI Reports	Full LLM report pipeline with validation/retry/versioning per §7.3	Premium AI-generated reports replace fallback as primary path
+Phase 3 — Adaptive Engine	Anchor-question adaptive logic, confidence-based skip/impute	Shorter assessments, logged confidence for analytics
+Phase 4 — Correlation Engine	Cross-dimension and longitudinal pattern detection	Insight blocks on reports with 2+ assessment history
+Phase 5 — Dashboard	School/parent analytics, heatmaps, trends, flagging, export	Operational tool for counselors and parents
+13. Risks & Open Questions
+13.1 Risks
+•	LLM drift from the locked report structure over time/model updates — mitigated by strict post-generation validation and a deterministic fallback (FR-12/FR-13).
+•	Adaptive imputation reducing perceived accuracy if not transparently logged — mitigated by storing confidence per score and offering a 'full assessment' mode.
+•	Pattern-matching in the correlation engine producing a false sense of clinical insight — copy must reinforce 'non-diagnostic' framing everywhere, consistent with the EBA framework's existing disclaimer.
+•	Cost/latency of one large LLM call per full report at scale — mitigate with prompt caching and batching strategies as volume grows.
+13.2 Open Questions
+•	Does an authoring tool for non-technical staff to edit dimensions/questions/cut-points belong in this phase or a later one?
+•	What is the exact data retention period for minors' assessment data, and who owns that policy (legal/compliance)?
+•	Should junior-track assessments use a different (shorter) dimension set, or just simplified question phrasing on the same schema?
+•	Who reviews/approves new prompt versions before they go live (content team sign-off process)?
+ 14. Appendix
+14.1 Source Documents
+•	Universal AI Report Structure — EBA (uploaded reference, defines locked report skeleton & tone rules)
+•	Vidyaloop PDA Framework v4.2 (uploaded reference, defines system prompt, user input template, output format for PDA)
+•	Live product reference: vidyaloop-official.vercel.app/assessment/senior
+14.2 Locked Report Skeleton (applies to every dimension, both assessments)
+17.	Dimension Title
+18.	Summary (100–150 words, conversational, student-friendly)
+19.	Strengths (3 bullets, 1–2 lines each)
+20.	Challenges (3 bullets, 1–2 lines each, never harsh)
+21.	Improvement Advice (short paragraph)
+22.	Action Steps (3 bullets, achievable for school students)
+Tone constraints: encouraging, simple, student-friendly, professional but conversational, no negative labeling, no repetition, no emojis, feels insightful and premium.

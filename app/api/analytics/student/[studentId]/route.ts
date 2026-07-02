@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase/server';
+import { getDemoStudentData } from '@/lib/demo-data';
 
 export async function GET(
   _request: Request,
@@ -7,15 +8,17 @@ export async function GET(
 ) {
   const { studentId } = await params;
 
-  const supabase = await createServerClient();
+  let supabase;
+  try {
+    supabase = await createServerClient();
+  } catch {
+    return NextResponse.json(getDemoStudentData(studentId));
+  }
 
   const { data: { user }, error: authError } = await supabase.auth.getUser();
 
   if (authError || !user) {
-    return NextResponse.json(
-      { error: 'Unauthorized' },
-      { status: 401 }
-    );
+    return NextResponse.json(getDemoStudentData(studentId));
   }
 
   const isOwnProfile = user.id === studentId;

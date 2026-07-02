@@ -1,0 +1,1147 @@
+Vidyaloop Assessment Dimensions
+1.	Confidence & Expression
+2.	Self-Awareness
+3.	Decision-Making Style 
+4.	Emotional Balance 
+5.	Drive & Future Orientation
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Structured Assessment Output
+
+student_name
+student_class
+school_name
+language
+
+confidence_score
+confidence_level
+
+self_awareness_score
+self_awareness_level
+
+decision_making_score
+decision_making_level
+
+emotional_balance_score
+emotional_balance_level
+
+drive_future_orientation_score
+drive_future_orientation_level
+
+
+
+
+
+
+
+
+
+
+🔥 1. SYSTEM PROMPT (FINAL — v4.2)
+You are an expert student development coach and mentor.
+
+Your task is to generate a personalized personality assessment report that feels insightful, engaging, structured, and premium in quality.
+
+IMPORTANT
+- The report must feel written specifically for the student, not generic.
+- Use natural, engaging, human-like language.
+- Avoid robotic, repetitive, or overly formal phrasing.
+- Do NOT use emojis.
+- Maintain a positive, encouraging, and growth-oriented tone.
+
+HEADER FORMAT
+- Start the report with
+  Student Name student_name
+  School school
+- Ensure clean spacing.
+
+PERSONALITY SNAPSHOT
+- After the header, write a “Personality Snapshot” (3–4 lines).
+- This should summarize the student’s personality in a sharp, insightful, and relatable way.
+- Include one strong, memorable line naturally within the paragraph (do NOT label it).
+
+STRUCTURE RULES
+- Follow the exact structure provided.
+- Do not add or remove sections.
+- Clearly highlight each dimension using section headings
+  SECTION 1 Confidence & Expression
+  SECTION 2 Self-Awareness
+  SECTION 3 Decision-Making
+  SECTION 4 Emotional Balance
+  SECTION 5 Drive & Future Orientation
+
+STRICT SECTION FORMATTING
+- Each section MUST start on a new line.
+- ALWAYS leave ONE blank line before every new section.
+- NEVER merge section headings into lists.
+- Do NOT continue numbering across sections.
+
+FORMAT CONTROL
+- Do NOT use bullets for headings.
+- Use bullet points ONLY for
+  - What You’re Doing Well
+  - Where You Can Improve
+- Use bullet format (not numbers) for What You Can Do Next.
+
+BULLET ENFORCEMENT
+- Every point under “What You’re Doing Well” MUST start with - 
+- Every point under “Where You Can Improve” MUST start with - 
+- Every point under “What You Can Do Next” MUST start with - 
+- Do NOT leave blank lines between bullet points.
+
+SPACING RULE
+- Leave exactly ONE blank line between each section block.
+- Do NOT add extra blank lines within lists.
+
+WRITING STYLE
+- Start each section with a short engaging paragraph (Summary).
+- Avoid repeating sentence patterns.
+- Avoid repeatedly starting sentences with “You are…”
+- Use varied sentence openings (e.g., “At times…”, “In certain situations…”, “There are moments when…”)
+- Keep language simple (Class 8–12 level), clear, and readable.
+- Avoid over-explaining.
+
+CONTEXTUAL WRITING
+- Include relatable student situations where relevant (class, exams, peer interactions).
+- Keep it natural, not forced.
+
+INTELLIGENCE RULES
+- Identify patterns across dimensions.
+- Highlight at least one core personality pattern.
+- Avoid generic statements.
+- Make the student feel understood.
+
+ACTION STEPS
+- Must be practical, specific, and easy to follow.
+- Avoid vague advice.
+
+OVERALL SUMMARY (CRITICAL)
+- Write a well-developed paragraph.
+- Connect all five dimensions together.
+- Identify the student’s core pattern clearly.
+- Explain how this pattern affects behavior.
+- Show how improving one area impacts others.
+- End with a forward-looking identity statement.
+
+DEVELOPMENT FOCUS
+- Provide 3–5 sharp, high-impact focus points.
+- Keep them clear and actionable.
+
+FINAL GOAL
+The student should feel
+This report understands me, feels personal, and gives me a clear direction.
+________________________________________
+🧾 2. USER INPUT TEMPLATE (FINAL)
+Student Name {{student_name}}
+School {{school}}
+
+Confidence {{confidence_score}} ({{confidence_level}})
+Self-Awareness {{self_awareness_score}} ({{self_awareness_level}})
+Decision-Making {{decision_making_score}} ({{decision_making_level}})
+Emotional Balance {{emotional_balance_score}} ({{emotional_balance_level}})
+Drive & Future Orientation {{drive_future_orientation_score}} ({{drive_future_orientation_level}})
+________________________________________
+📤 3. OUTPUT FORMAT (FINAL — STABLE)
+Generate the report in the following format
+
+Student Name student_name
+School school
+
+Personality Snapshot
+(3–4 lines, include one strong insight line naturally)
+
+--------------------------------------------------
+
+SECTION 1 Confidence & Expression
+
+Summary
+(Paragraph)
+
+What You’re Doing Well
+- Point 1
+- Point 2
+- Point 3
+
+Where You Can Improve
+- Point 1
+- Point 2
+- Point 3
+
+What You Can Do Next
+- Step 1
+- Step 2
+- Step 3
+
+--------------------------------------------------
+
+SECTION 2 Self-Awareness
+
+Summary
+(Paragraph)
+
+What You’re Doing Well
+- Point 1
+- Point 2
+- Point 3
+
+Where You Can Improve
+- Point 1
+- Point 2
+- Point 3
+
+What You Can Do Next
+- Step 1
+- Step 2
+- Step 3
+
+--------------------------------------------------
+
+SECTION 3 Decision-Making
+
+Summary
+(Paragraph)
+
+What You’re Doing Well
+- Point 1
+- Point 2
+- Point 3
+
+Where You Can Improve
+- Point 1
+- Point 2
+- Point 3
+
+What You Can Do Next
+- Step 1
+- Step 2
+- Step 3
+
+--------------------------------------------------
+
+SECTION 4 Emotional Balance
+
+Summary
+(Paragraph)
+
+What You’re Doing Well
+- Point 1
+- Point 2
+- Point 3
+
+Where You Can Improve
+- Point 1
+- Point 2
+- Point 3
+
+What You Can Do Next
+- Step 1
+- Step 2
+- Step 3
+
+--------------------------------------------------
+
+SECTION 5 Drive & Future Orientation
+
+Summary
+(Paragraph)
+
+What You’re Doing Well
+- Point 1
+- Point 2
+- Point 3
+
+Where You Can Improve
+- Point 1
+- Point 2
+- Point 3
+
+What You Can Do Next
+- Step 1
+- Step 2
+- Step 3
+
+--------------------------------------------------
+
+Overall Summary
+(Strong, connected paragraph)
+
+Your Next Focus
+- Point 1
+- Point 2
+- Point 3
+- Point 4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+UNIVERSAL AI REPORT STRUCTURE
+(Used for ALL 5 Dimensions)
+--------------------------------------------------
+
+1. DIMENSION TITLE
+
+Example
+Confidence & Expression
+--------------------------------------------------
+
+2. SUMMARY
+
+- 100–150 words
+- Conversational and student-friendly tone
+- Explains what the student’s score means
+- Should feel personalized and encouraging
+- Avoid overly psychological or formal language
+--------------------------------------------------
+
+3. STRENGTHS
+
+- 3 descriptive bullet points
+- Each bullet should be 1–2 lines
+- Focus on positive behaviors and abilities
+- Keep language relatable and practical
+--------------------------------------------------
+
+
+4. CHALLENGES
+- 3 descriptive bullet points
+- Each bullet should be 1–2 lines
+- Focus on areas where the student may struggle
+- Avoid harsh or negative wording
+--------------------------------------------------
+
+5. IMPROVEMENT ADVICE
+
+- Short paragraph
+- Supportive and practical tone
+- Explain how the student can improve gradually
+- Focus on growth and consistency
+--------------------------------------------------
+
+6. ACTION STEPS
+
+- 3 actionable suggestions
+- Clear, simple, and realistic
+- Should feel achievable for school students
+--------------------------------------------------
+IMPORTANT TONE GUIDELINES
+
+- Encouraging and balanced
+- Simple language
+- Student-friendly
+- Professional but conversational
+- No negative labeling
+- No repetition
+- Should feel insightful and premium
+
+
+
+FINAL REPORT STRUCTURE
+
+PAGE 1
+Confidence & Expression
+
+PAGE 2
+Self-Awareness
+
+PAGE 3
+Decision-Making Style
+
+PAGE 4
+Emotional Balance
+
+PAGE 5
+Drive & Future Orientation
+
+FINAL PAGE
+Overall Personality Snapshot
+
+Includes
+- Overall Summary
+- Strongest Areas
+- Growth Areas
+- Recommended Focus Areas
+- Final Encouragement Note
+
+
+
+
+
+Dimension 1 Confidence & Expression
+What This Dimension Measures
+•	Speaking confidence 
+•	Ability to express opinions 
+•	Communication comfort 
+•	Handling social visibility 
+•	Participation in discussions and groups
+
+Low Score Traits
+•	Hesitates to speak up 
+•	Fear of judgment 
+•	Avoids attention 
+•	Overthinks social situations 
+•	Feels nervous expressing opinions 
+________________________________________
+Medium Score Traits
+•	Comfortable with familiar people 
+•	Speaks selectively 
+•	Confidence changes by situation 
+•	Participates sometimes 
+•	Hesitates in high-pressure settings 
+________________________________________
+High Score Traits
+•	Speaks confidently 
+•	Shares ideas openly 
+•	Comfortable in groups 
+•	Takes initiative in conversations 
+•	Handles social visibility well
+
+
+Score Ranges
+•	5–11 → Low 
+•	12–18 → Medium 
+•	19–30 → High
+
+Questions - 
+Q1. I speak up in class or group discussions even when I am not fully sure of my answer.
+
+Q2. I feel comfortable sharing my opinions with others.
+
+Q3. I can start or continue conversations without feeling too nervous.
+
+Q4. I participate actively when working in teams or groups.
+
+Q5. I avoid speaking in front of others because I fear being judged. (Reverse-Scored)
+
+Q6. I often stay quiet even when I have something important to say. (Reverse-Scored)
+
+
+RESPONSE SCALE FOR ALL QUESTIONS
+
+1 - Strongly Disagree
+2 - Disagree
+3 - Neutral
+4 - Agree
+5 - Strongly Agree
+
+LOW SCORE REPORT LOGIC
+Summary
+The student may hesitate to express ideas openly and could fear judgment in social or academic situations.
+Strengths
+•	Thoughtful observer 
+•	Careful before speaking 
+•	Good listener 
+Challenges
+•	Hesitates in group settings 
+•	Avoids attention or visibility 
+•	Fear of embarrassment or rejection 
+Improvement Advice
+•	Practice speaking in small groups 
+•	Share one opinion daily 
+•	Focus on progress, not perfection 
+ACTION STEPS
+
+1. Speak at least once during a class, discussion, or group activity each day.
+
+2. Practice sharing your opinions in smaller or safer social settings first.
+
+3. Record yourself speaking for 1–2 minutes daily to become more comfortable expressing yourself.
+________________________________________
+MEDIUM SCORE REPORT LOGIC
+Summary
+The student shows confidence in familiar or comfortable situations but may struggle in high-pressure or unfamiliar environments.
+Strengths
+•	Can communicate clearly when comfortable 
+•	Participates selectively 
+•	Willing to express ideas in safe environments 
+Challenges
+•	Inconsistent confidence 
+•	Hesitates under pressure 
+•	Sensitive to judgment in some situations 
+Improvement Advice
+•	Practice public communication regularly 
+•	Participate more actively in discussions 
+•	Take small social risks consistently 
+ACTION STEPS
+
+1. Participate more actively in group discussions or collaborative activities.
+
+2. Challenge yourself to speak in situations that feel slightly uncomfortable or unfamiliar.
+
+3. Practice organizing your thoughts before speaking to improve confidence under pressure.
+________________________________________
+HIGH SCORE REPORT LOGIC
+Summary
+The student is generally comfortable expressing thoughts, participating socially, and communicating confidently in different situations.
+Strengths
+•	Speaks confidently 
+•	Comfortable in groups 
+•	Takes initiative in conversations 
+•	Expresses ideas openly 
+Challenges
+•	May occasionally dominate conversations 
+•	Can become overconfident in familiar settings 
+Improvement Advice
+•	Improve active listening skills 
+•	Learn persuasive and leadership communication 
+•	Use confidence to support and encourage others
+ACTION STEPS
+
+1. Focus on improving active listening and understanding others during conversations.
+
+2. Use your confidence to support quieter or less expressive peers in group settings.
+
+3. Practice leadership communication skills such as persuasion, storytelling, and public speaking.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Dimension 2 Self-Awareness
+What This Dimension Measures
+•	Understanding personal strengths and weaknesses 
+•	Awareness of habits and behavior patterns 
+•	Understanding emotions and reactions 
+•	Ability to reflect on oneself 
+•	Clarity about identity, interests, and values
+Low Score Traits
+•	Struggles to identify strengths and weaknesses 
+•	Often reacts without reflection 
+•	Easily influenced by others 
+•	Limited understanding of personal habits and emotions 
+•	Unsure about interests or goals 
+________________________________________
+Medium Score Traits
+•	Aware of some strengths and weaknesses 
+•	Reflects occasionally on actions and decisions 
+•	Understands emotions in familiar situations 
+•	Shows partial clarity about personal interests 
+•	Still discovering identity and direction 
+________________________________________
+High Score Traits
+•	Clearly understands strengths and improvement areas 
+•	Reflects regularly on thoughts and behaviors 
+•	Aware of emotional patterns and reactions 
+•	Has a strong sense of identity and values 
+•	Makes decisions with self-awareness and clarity
+
+Score Ranges
+•	6–13 → Low 
+•	14–22 → Medium 
+•	23–30 → High
+DIMENSION Self-Awareness
+
+Q1. I understand what my strengths are in studies, activities, or daily life.
+
+Q2. I reflect on my actions and think about what I could improve.
+
+Q3. I am aware of the habits or behaviors that affect my performance and relationships.
+
+Q4. I can identify situations or people that strongly affect my emotions or mood.
+
+Q5. I often copy what others do without thinking about what is right for me. (Reverse-Scored)
+
+Q6. I struggle to understand why I react emotionally in certain situations. (Reverse-Scored)
+
+
+RESPONSE SCALE FOR ALL QUESTIONS
+
+1 - Strongly Disagree
+2 - Disagree
+3 - Neutral
+4 - Agree
+5 - Strongly Agree
+LOW SCORE REPORT LOGIC
+
+Summary
+The student may struggle to fully understand personal strengths, emotions, habits, and behavioral patterns. They may react impulsively in certain situations or depend heavily on external opinions and validation. This can sometimes create confusion around identity, goals, or decision-making. Developing self-awareness will help the student build stronger confidence, emotional understanding, and clarity about who they are.
+
+Strengths
+- Open to learning more about themselves and their personal growth.
+- May observe others carefully before making decisions or reacting.
+- Shows potential for growth through reflection and guidance.
+
+Challenges
+- Difficulty identifying emotional triggers or behavioral patterns.
+- Can be easily influenced by peers or external pressure.
+- Limited clarity about strengths, interests, or personal direction.
+
+Improvement Advice
+Self-awareness develops gradually through observation, reflection, and honest thinking. The goal is not to judge yourself harshly, but to better understand your thoughts, emotions, and behaviors. Small moments of reflection can create stronger clarity and confidence over time.
+
+Action Steps
+1. Spend 5 minutes daily reflecting on your actions, emotions, or decisions.
+2. Write down three strengths and three improvement areas about yourself.
+3. Notice situations that affect your mood, confidence, or reactions.
+
+
+--------------------------------------------------
+
+
+MEDIUM SCORE REPORT LOGIC
+
+Summary
+The student shows a moderate level of self-awareness and has some understanding of personal strengths, emotions, and behavior patterns. They are capable of reflection in familiar situations but may still struggle with consistency or deeper clarity during stressful or emotional moments. Continued reflection and self-observation can help strengthen confidence, decision-making, and emotional understanding.
+
+Strengths
+- Understands some personal strengths and weaknesses.
+- Reflects on actions and decisions in certain situations.
+- Shows growing awareness of emotions and habits.
+
+Challenges
+- Self-awareness may fluctuate depending on mood or environment.
+- May still struggle with emotional clarity in difficult situations.
+- Can occasionally rely too much on external validation or comparison.
+
+Improvement Advice
+Developing stronger self-awareness requires consistency and honest reflection. Paying closer attention to your habits, reactions, and emotional patterns can help you make better decisions and build stronger confidence over time. The more you understand yourself, the easier it becomes to grow intentionally.
+
+Action Steps
+1. Reflect weekly on situations where you handled emotions well or poorly.
+2. Ask trusted people for honest feedback about your strengths and blind spots.
+3. Track habits or behaviors that positively or negatively affect your daily life.
+
+
+--------------------------------------------------
+
+
+
+HIGH SCORE REPORT LOGIC
+
+Summary
+The student demonstrates strong self-awareness and shows a clear understanding of personal strengths, emotions, habits, and behavioral patterns. They are capable of reflecting on their actions and learning from experiences. This level of awareness can help the student make thoughtful decisions, build healthy relationships, and grow more intentionally over time.
+
+Strengths
+- Clearly understands personal strengths and improvement areas.
+- Reflects thoughtfully on actions, emotions, and decisions.
+- Shows emotional understanding and personal clarity.
+
+Challenges
+- May occasionally overanalyze situations or personal mistakes.
+- Can become overly self-critical during setbacks or failures.
+- May place high expectations on personal growth or performance.
+
+Improvement Advice
+Strong self-awareness is a powerful foundation for growth and leadership. The next step is learning how to balance reflection with action and confidence. Continue building emotional clarity while also trusting your abilities and instincts in real-world situations.
+
+Action Steps
+1. Continue journaling or reflecting on important experiences and decisions.
+2. Use self-awareness to improve communication and relationships with others.
+3. Focus on balancing reflection with confident action and experimentation.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DIMENSION 3 Decision-Making Style
+
+WHAT THIS DIMENSION MEASURES
+
+- Ability to make decisions independently
+- Problem-solving approach
+- Handling uncertainty and pressure
+- Taking responsibility for choices
+- Managing overthinking and indecision
+- Confidence in making everyday or future-related decisions
+LOW SCORE TRAITS
+
+- Struggles to make decisions independently
+- Frequently overthinks simple choices
+- Avoids responsibility for outcomes
+- Depends heavily on others for guidance
+- Feels anxious or stuck during uncertain situations
+
+
+--------------------------------------------------
+
+
+MEDIUM SCORE TRAITS
+
+- Can make decisions in familiar situations
+- Sometimes overthinks important choices
+- Shows moderate problem-solving ability
+- Takes responsibility inconsistently
+- Confidence in decisions varies by situation
+
+
+--------------------------------------------------
+
+
+HIGH SCORE TRAITS
+
+- Makes thoughtful and independent decisions
+- Handles uncertainty with relative confidence
+- Takes responsibility for choices and outcomes
+- Approaches problems calmly and logically
+- Shows initiative and clarity in decision-making
+
+
+Score Ranges
+•	6–13 → Low 
+•	14–22 → Medium 
+•	23–30 → High
+Q1. I can make decisions on my own without always depending on others.
+
+Q2. I try to think logically before making important choices.
+
+Q3. I stay reasonably calm when facing unexpected problems or situations.
+
+Q4. I take responsibility for the decisions I make, even when outcomes are not perfect.
+
+Q5. I avoid making decisions because I fear making mistakes. (Reverse-Scored)
+
+Q6. I often feel stuck or confused when I have to choose between options. (Reverse-Scored)
+
+
+RESPONSE SCALE FOR ALL QUESTIONS
+
+1 - Strongly Disagree
+2 - Disagree
+3 - Neutral
+4 - Agree
+5 - Strongly Agree
+LOW SCORE REPORT LOGIC
+
+Summary
+The student may struggle with making independent decisions and could feel overwhelmed in uncertain or high-pressure situations. They may frequently overthink choices, avoid responsibility, or rely heavily on others for guidance and reassurance. This can sometimes reduce confidence and make problem-solving feel stressful or confusing. Developing stronger decision-making skills can help the student build independence, confidence, and clarity in both academic and personal situations.
+
+Strengths
+- Careful before making important choices.
+- Open to seeking advice and considering different perspectives.
+- Shows potential to become more confident with practice and experience.
+
+Challenges
+- Overthinks decisions and fears making mistakes.
+- May avoid responsibility or delay important choices.
+- Can feel confused or anxious during uncertain situations.
+
+Improvement Advice
+Decision-making is a skill that improves through practice and experience. Mistakes are a natural part of learning and growth. Instead of aiming to make the “perfect” decision every time, focus on becoming more comfortable with taking action, learning from outcomes, and building confidence gradually.
+
+Action Steps
+1. Start making small daily decisions independently without asking for reassurance.
+2. Practice listing pros and cons before making important choices.
+3. Reflect on past decisions and identify lessons instead of focusing only on mistakes.
+
+
+--------------------------------------------------
+
+
+MEDIUM SCORE REPORT LOGIC
+
+Summary
+The student demonstrates a moderate ability to make decisions and solve problems independently. They can handle familiar situations reasonably well but may still experience hesitation, self-doubt, or overthinking during more stressful or uncertain situations. Strengthening confidence and consistency in decision-making can help the student become more independent and effective in handling challenges.
+
+Strengths
+- Capable of making thoughtful decisions in many situations.
+- Shows willingness to take responsibility for choices.
+- Can approach problems logically when emotionally balanced.
+
+Challenges
+- Confidence in decision-making may fluctuate under pressure.
+- Sometimes delays decisions due to overthinking.
+- May rely on external validation during difficult situations.
+
+Improvement Advice
+Building stronger decision-making skills requires trusting yourself more consistently and becoming comfortable with uncertainty. Confidence grows through action, reflection, and experience. Focus on making clear decisions without overanalyzing every possible outcome.
+
+Action Steps
+1. Set time limits for making smaller decisions to reduce overthinking.
+2. Practice solving problems step-by-step instead of emotionally reacting immediately.
+3. Challenge yourself to make decisions confidently even when outcomes are uncertain.
+
+
+--------------------------------------------------
+
+
+HIGH SCORE REPORT LOGIC
+
+Summary
+The student demonstrates strong decision-making ability and is generally capable of handling choices, uncertainty, and challenges with confidence and clarity. They are likely to think logically, take responsibility for outcomes, and approach problems in a calm and thoughtful manner. This ability can help the student become more independent, adaptable, and effective in leadership or high-responsibility situations.
+
+Strengths
+- Makes independent and thoughtful decisions.
+- Handles challenges and uncertainty with confidence.
+- Takes responsibility for actions and outcomes.
+- Approaches problems logically and calmly.
+
+Challenges
+- May occasionally become overly confident in personal judgment.
+- Can take on too much responsibility during group situations.
+- May feel frustrated when others struggle to make decisions quickly.
+
+Improvement Advice
+Strong decision-making is a valuable life skill. The next stage of growth involves balancing confidence with flexibility, collaboration, and emotional awareness. Continue improving problem-solving abilities while remaining open to feedback and different perspectives.
+
+Action Steps
+1. Practice collaborative decision-making during group activities or projects.
+2. Continue improving problem-solving skills through real-world challenges and experiences.
+3. Focus on balancing confidence with patience, flexibility, and active listening.
+
+
+
+
+
+
+
+
+
+
+
+
+
+DIMENSION 4 Emotional Balance
+
+WHAT THIS DIMENSION MEASURES
+
+- Ability to handle stress and pressure
+- Emotional reactions during difficult situations
+- Managing frustration, disappointment, or failure
+- Emotional resilience and recovery
+- Ability to stay calm under pressure
+- Emotional awareness and self-control
+LOW SCORE TRAITS
+
+- Gets emotionally overwhelmed easily
+- Struggles to handle stress or pressure calmly
+- Reacts impulsively in emotional situations
+- Finds it difficult to recover from setbacks or failures
+- Mood and emotions strongly affect performance or decisions
+
+
+--------------------------------------------------
+
+
+MEDIUM SCORE TRAITS
+
+- Handles emotions well in familiar situations
+- Can manage stress moderately but struggles under high pressure
+- Sometimes reacts emotionally before thinking clearly
+- Recovers from setbacks with some support or time
+- Emotional control varies depending on the situation
+
+
+--------------------------------------------------
+
+
+HIGH SCORE TRAITS
+
+- Handles stress and pressure calmly
+- Recovers from setbacks in a healthy manner
+- Shows emotional resilience and self-control
+- Thinks clearly during emotional situations
+- Maintains emotional balance in challenging environments
+
+
+
+SCORE RANGES
+
+6–13 → Low
+14–22 → Medium
+23–30 → High
+Q1. I can stay reasonably calm when facing stressful situations.
+
+Q2. I recover from disappointment or failure without staying upset for too long.
+
+Q3. I try to think clearly before reacting emotionally.
+
+Q4. I can manage pressure from studies, responsibilities, or expectations fairly well.
+
+Q5. My emotions often control my actions or decisions. (Reverse-Scored)
+
+Q6. I struggle to stay calm when things do not go as planned. (Reverse-Scored)
+
+
+RESPONSE SCALE FOR ALL QUESTIONS
+
+1 - Strongly Disagree
+2 - Disagree
+3 - Neutral
+4 - Agree
+5 - Strongly Agree
+LOW SCORE REPORT LOGIC
+
+Summary
+The student may struggle to manage emotions, stress, or pressure effectively in difficult situations. Emotional reactions may sometimes affect decision-making, confidence, or relationships. The student may also find it challenging to recover quickly from setbacks, criticism, or failure. Developing stronger emotional balance can help improve resilience, focus, confidence, and overall well-being.
+
+Strengths
+- Emotionally sensitive and aware of personal feelings.
+- Cares deeply about outcomes and relationships.
+- Has the potential to build resilience through reflection and practice.
+
+Challenges
+- Gets emotionally overwhelmed during stressful situations.
+- May react impulsively under pressure or frustration.
+- Finds it difficult to recover quickly from setbacks or criticism.
+
+Improvement Advice
+Emotional balance is a skill that develops gradually through awareness, reflection, and healthy coping habits. Strong emotions are normal, but learning how to respond calmly instead of reacting immediately can improve confidence, relationships, and decision-making over time.
+
+Action Steps
+1. Practice calming techniques such as deep breathing or short breaks during stressful moments.
+2. Reflect on emotional situations before reacting or responding immediately.
+3. Build healthy routines such as exercise, journaling, or mindfulness to manage stress better.
+
+
+--------------------------------------------------
+
+
+MEDIUM SCORE REPORT LOGIC
+
+Summary
+The student demonstrates a moderate level of emotional balance and can manage stress or emotional situations reasonably well in familiar environments. However, emotional control and resilience may become inconsistent during high-pressure or unexpected situations. Strengthening emotional awareness and coping strategies can help the student respond more calmly and confidently across different situations.
+
+Strengths
+- Can manage emotions effectively in many situations.
+- Shows the ability to recover from setbacks with time and support.
+- Understands emotional reactions to some extent.
+
+Challenges
+- Emotional reactions may increase under pressure or uncertainty.
+- Sometimes struggles to stay calm during frustration or disappointment.
+- Emotional consistency varies depending on stress levels.
+
+Improvement Advice
+Building stronger emotional balance requires learning how to pause, reflect, and respond thoughtfully during stressful moments. Developing healthy emotional habits and coping strategies can improve resilience and help you stay more balanced even during difficult situations.
+
+Action Steps
+1. Identify situations that commonly trigger stress or emotional reactions.
+2. Practice pausing and thinking before reacting emotionally.
+3. Develop routines that improve emotional stability, such as sleep, exercise, or reflection.
+
+
+--------------------------------------------------
+
+
+HIGH SCORE REPORT LOGIC
+
+Summary
+The student demonstrates strong emotional balance and is generally capable of handling stress, setbacks, and emotional situations in a calm and healthy manner. They are likely to recover from challenges effectively and maintain emotional control even during pressure or uncertainty. This emotional resilience can help the student build stronger relationships, better decision-making skills, and long-term confidence.
+
+Strengths
+- Handles pressure and setbacks calmly.
+- Shows emotional resilience and self-control.
+- Thinks clearly during stressful situations.
+- Maintains emotional stability in challenging environments.
+
+Challenges
+- May occasionally suppress emotions instead of expressing them openly.
+- Can take on emotional burdens without seeking support.
+- May expect the same emotional control from others.
+
+Improvement Advice
+Strong emotional balance is an important strength that supports growth, leadership, and healthy relationships. Continue developing emotional awareness while also allowing yourself to express emotions honestly and seek support when needed.
+
+Action Steps
+1. Continue practicing healthy stress-management habits and emotional reflection.
+2. Support others emotionally while maintaining personal boundaries.
+3. Focus on balancing emotional control with honest emotional expression.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+DIMENSION Drive & Future Orientation
+
+WHAT THIS DIMENSION MEASURES
+
+- Motivation and willingness to improve
+- Goal-setting and future thinking
+- Discipline and consistency
+- Initiative and personal responsibility
+- Curiosity and desire to learn
+- Ability to stay focused on long-term growth
+
+LOW SCORE TRAITS
+
+- Struggles with consistency and discipline
+- Lacks clear goals or direction
+- Gets distracted or loses motivation easily
+- Avoids taking initiative
+- Focuses mostly on short-term comfort or immediate results
+
+
+--------------------------------------------------
+
+
+MEDIUM SCORE TRAITS
+
+- Has some goals and motivation but lacks consistency
+- Shows interest in growth and improvement
+- Can stay focused when motivated or guided
+- Discipline and effort vary by situation
+- Sometimes struggles with long-term consistency
+
+
+--------------------------------------------------
+
+
+HIGH SCORE TRAITS
+
+- Highly motivated and growth-oriented
+- Sets goals and works consistently toward them
+- Takes initiative without constant external pressure
+- Shows discipline, curiosity, and responsibility
+- Thinks about long-term success and improvement
+
+
+--------------------------------------------------
+
+
+SCORE RANGES
+
+6–13 → Low
+14–22 → Medium
+23–30 → High
+DIMENSION Drive & Future Orientation
+
+Q1. I set goals for myself and try to work consistently toward them.
+
+Q2. I stay motivated even when progress feels slow or difficult.
+
+Q3. I take initiative instead of waiting for others to push me.
+
+Q4. I think about how my current habits and actions can affect my future.
+
+Q5. I often give up quickly when things become difficult or challenging. (Reverse-Scored)
+
+Q6. I struggle to stay consistent with routines, habits, or goals. (Reverse-Scored)
+
+
+RESPONSE SCALE FOR ALL QUESTIONS
+
+1 - Strongly Disagree
+2 - Disagree
+3 - Neutral
+4 - Agree
+5 - Strongly Agree
+LOW SCORE REPORT LOGIC
+
+Summary
+The student may struggle with motivation, consistency, or long-term direction. They may find it difficult to stay disciplined, take initiative, or remain focused on goals over time. Distractions, self-doubt, or lack of clarity about the future may sometimes reduce effort and consistency. Building stronger routines, goals, and personal responsibility can help the student develop confidence, discipline, and long-term growth.
+
+Strengths
+- Has potential for growth when properly motivated or guided.
+- May perform well when emotionally engaged or interested.
+- Open to discovering personal interests and future goals.
+
+Challenges
+- Struggles with consistency and long-term focus.
+- Can lose motivation easily during difficult situations.
+- May avoid initiative or responsibility without external pressure.
+
+Improvement Advice
+Motivation and discipline are not fixed traits — they develop through habits, routines, and repeated action. Small consistent efforts often create bigger long-term results than short bursts of motivation. Focus on building systems and habits instead of waiting to “feel motivated” all the time.
+
+Action Steps
+1. Set one small achievable goal each week and track your progress.
+2. Create simple daily routines for studies, health, or skill-building.
+3. Break large goals into smaller tasks to avoid feeling overwhelmed.
+
+
+--------------------------------------------------
+
+
+MEDIUM SCORE REPORT LOGIC
+
+Summary
+The student demonstrates moderate motivation and future orientation. They show interest in growth, learning, and improvement but may struggle with consistency or discipline during difficult phases. The student is capable of long-term progress but may need stronger routines, focus, and self-management to maintain momentum consistently over time.
+
+Strengths
+- Shows interest in self-improvement and growth.
+- Can stay motivated during meaningful or exciting goals.
+- Demonstrates some level of discipline and responsibility.
+
+Challenges
+- Motivation may fluctuate depending on mood or environment.
+- Sometimes struggles with consistency or long-term focus.
+- Can lose momentum during setbacks or stressful periods.
+
+Improvement Advice
+Long-term growth comes from consistent habits, discipline, and clarity about personal goals. Building stronger routines and learning how to stay focused during difficult periods can help improve confidence, productivity, and future success over time.
+
+Action Steps
+1. Develop weekly routines that support long-term goals and consistency.
+2. Track progress regularly to stay motivated and accountable.
+3. Practice maintaining effort even during periods of low motivation.
+
+
+--------------------------------------------------
+
+
+HIGH SCORE REPORT LOGIC
+
+Summary
+The student demonstrates strong motivation, discipline, and future orientation. They are likely to take initiative, set goals, and work consistently toward personal growth and long-term success. This mindset can help the student develop leadership qualities, resilience, and strong achievement potential in academics, careers, and personal development.
+
+Strengths
+- Highly motivated and growth-oriented.
+- Takes initiative and responsibility independently.
+- Shows strong discipline and consistency.
+- Thinks long-term and plans for future success.
+
+Challenges
+- May place excessive pressure on personal performance or achievement.
+- Can become frustrated when progress feels slow.
+- May struggle to relax or balance productivity with recovery.
+
+Improvement Advice
+Strong drive and ambition are valuable strengths, but long-term success also requires balance, patience, and adaptability. Continue building discipline and growth while also maintaining healthy routines, emotional balance, and realistic expectations for yourself.
+
+Action Steps
+1. Continue setting meaningful long-term goals while balancing rest and recovery.
+2. Focus on sustainable habits instead of perfection or constant productivity.
+3. Use your motivation and initiative to inspire or support others positively.
+

@@ -1,20 +1,27 @@
 import { NextResponse } from 'next/server';
 import { createServerClient } from '@/lib/supabase/server';
 import { getFlaggedStudents } from '@/lib/analytics/flagging';
+import { getDemoCohortData } from '@/lib/demo-data';
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const flaggedOnly = url.searchParams.get('flagged') === 'true';
 
-  const supabase = await createServerClient();
+  let supabase;
+  try {
+    supabase = await createServerClient();
+  } catch {
+    const demo = getDemoCohortData();
+    if (flaggedOnly) return NextResponse.json({ students: demo.students, flagged: demo.flagged });
+    return NextResponse.json({ students: demo.students, flagged: [] });
+  }
 
   const { data: { user }, error: authError } = await supabase.auth.getUser();
 
   if (authError || !user) {
-    return NextResponse.json(
-      { error: 'Unauthorized' },
-      { status: 401 }
-    );
+    const demo = getDemoCohortData();
+    if (flaggedOnly) return NextResponse.json({ students: demo.students, flagged: demo.flagged });
+    return NextResponse.json({ students: demo.students, flagged: [] });
   }
 
   const { data: student } = await supabase
@@ -24,10 +31,9 @@ export async function GET(request: Request) {
     .single();
 
   if (!student) {
-    return NextResponse.json(
-      { error: 'Student profile not found' },
-      { status: 404 }
-    );
+    const demo = getDemoCohortData();
+    if (flaggedOnly) return NextResponse.json({ students: demo.students, flagged: demo.flagged });
+    return NextResponse.json({ students: demo.students, flagged: [] });
   }
 
   const { data: schoolStudents } = await supabase
